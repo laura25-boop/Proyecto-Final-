@@ -15,7 +15,7 @@ export default function Login() {
   return (
     <div>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-sm mx-auto mt-10">
-        <h2 className="text-2xl font-bold text-center">INICIAR SESION </h2>
+        <h2 className="text-2xl font-bold text-center">Login</h2>
         <label className="font-semibold" htmlFor="username">Username:</label>
         <input value={username} onChange={(e) => setUsername(e.target.value)} className="border border-gray-300 rounded p-2" type="text" id="username" />
         <label className="font-semibold" htmlFor="password">Password:</label>

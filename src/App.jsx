@@ -157,39 +157,43 @@ export default function TeamToDoProject() {
         </div>
 
         {/* Lista de tareas */}
-        <ul className="space-y-3">
-          {tareasFiltradas.length === 0 ? (
-            <p className="text-gray-500 text-center">No hay tareas 😅</p>
-          ) : (
-            tareasFiltradas.map((tarea) => (
-              <li
-                key={tarea.id}
-                className="flex justify-between items-center bg-gray-100 p-3 rounded-lg"
-              >
-                <div className="flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    checked={tarea.completada}
-                    onChange={() => toggleTareaCompletada(tarea.id)}
-                  />
-                  <span
-                    className={`${
-                      tarea.completada ? "line-through text-gray-500" : ""
-                    }`}
-                  >
-                    {tarea.texto} <span className="text-sm">({tarea.autor})</span>
-                  </span>
-                </div>
-                <button
-                  onClick={() => eliminarTarea(tarea.id)}
-                  className="text-red-500 hover:text-red-700"
-                >
-                  <X />
-                </button>
-              </li>
-            ))
-          )}
-        </ul>
+<ul className="space-y-3">
+  {tareasFiltradas.length === 0 ? (
+    <p className="text-gray-500 text-center">No hay tareas 😅</p>
+  ) : (
+    tareasFiltradas.map((tarea) => (
+      <li
+        key={tarea.id}
+        className="flex justify-between items-center bg-gray-100 p-3 rounded-lg"
+      >
+        <div className="flex items-center gap-3">
+          <input
+            type="checkbox"
+            checked={tarea.completada}
+            onChange={() => toggleTareaCompletada(tarea.id)}
+          />
+          <span
+            className={`${
+              tarea.completada ? "line-through text-gray-500" : ""
+            }`}
+          >
+            {tarea.texto}{" "}
+            <span className="text-sm">
+              (Elaborado por {tarea.autor})
+            </span>
+          </span>
+        </div>
+        <button
+          onClick={() => eliminarTarea(tarea.id)}
+          className="text-red-500 hover:text-red-700"
+        >
+          <X />
+        </button>
+      </li>
+    ))
+  )}
+</ul>
+
       </div>
     </div>
   );
